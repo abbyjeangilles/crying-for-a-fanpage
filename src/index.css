@@ -1,0 +1,1176 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: "ADLaM Display:Regular";
+  src: url("https://static.figma.com/font/ADLaMDisplay-Regular_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Yantramanav:Bold";
+  src: url("https://static.figma.com/font/Yantramanav-Bold_1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Yantramanav:Black";
+  src: url("https://static.figma.com/font/Yantramanav-Black_1") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Yantramanav:Regular";
+  src: url("https://static.figma.com/font/Yantramanav-Regular_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@layer base {
+  html {
+    background: #d4f5f5;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    color: #262626;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 3px solid #e65750;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: max(100dvh, calc(100vw * 2.645));
+  overflow: hidden;
+  background:
+    linear-gradient(155deg, rgb(231 254 249 / 76%) 0%, rgb(57 213 229 / 64%) 40%, rgb(255 187 152 / 76%) 100%),
+    #d8f5f2;
+}
+
+.sky {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url("/assets/a1ad48507b37f83d.png") center / cover no-repeat;
+  opacity: 0.72;
+}
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: min(100% - clamp(32px, 5vw, 76px), 1340px);
+  margin-inline: auto;
+  padding-top: clamp(24px, 3.8vw, 58px);
+}
+
+.brand {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  color: #000;
+  text-decoration: none;
+}
+
+.brand img {
+  width: clamp(58px, 11vw, 174px);
+  height: clamp(58px, 11vw, 174px);
+  object-fit: contain;
+}
+
+.brand span {
+  font-family: "ADLaM Display:Regular", sans-serif;
+  font-size: clamp(25px, 4.55vw, 73px);
+  font-weight: 400;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(18px, 4.6vw, 74px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-item {
+  display: flex;
+  width: clamp(72px, 11.1vw, 178px);
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #000;
+  font-family: "Yantramanav:Bold", sans-serif;
+  font-size: clamp(15px, 2.25vw, 36px);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  text-decoration: none;
+}
+
+.nav-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: clamp(3px, 0.5vw, 8px) solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 20%), 0 2px 6px rgb(0 0 0 / 10%);
+}
+
+.nav-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nav-list li:first-child .nav-image img {
+  object-position: center 12%;
+}
+
+.intro {
+  position: absolute;
+  z-index: 7;
+  top: clamp(340px, 30vw, 480px);
+  left: 50%;
+  width: min(90%, 760px);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: "Yantramanav:Bold", sans-serif;
+  font-size: clamp(30px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.intro p {
+  margin: clamp(8px, 1vw, 16px) 0 0;
+  font-family: "Yantramanav:Regular", sans-serif;
+  font-size: clamp(14px, 2.05vw, 26px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.gallery,
+.drops {
+  position: absolute;
+  inset: 0;
+}
+
+.gallery {
+  z-index: 2;
+}
+
+.strip {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 13%);
+  transform-origin: center;
+}
+
+.strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.strip picture {
+  display: contents;
+}
+
+.strip-one {
+  top: 19%;
+  left: -14.8%;
+  width: 64.3%;
+  height: 20.1vw;
+  transform: rotate(32.05deg);
+}
+
+.strip-one img {
+  object-position: center 46%;
+}
+
+.strip-two {
+  top: 38%;
+  left: -10%;
+  width: 95%;
+  height: 16vw;
+  background: #8abfe5;
+  transform: rotate(-14.26deg);
+}
+
+.strip-two picture {
+  position: absolute;
+  top: -26.5%;
+  left: 0;
+  width: 70%;
+  height: 241%;
+  display: block;
+  overflow: hidden;
+}
+
+.strip-two img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 102%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 34%;
+}
+
+.strip-three {
+  top: 47.4%;
+  height: 29vw;
+  transform: rotate(-17.52deg);
+}
+
+.strip-three img {
+  object-position: center 50%;
+}
+
+.strip-four {
+  top: 65.3%;
+  left: -18%;
+  width: 96%;
+  height: 24vw;
+  transform: rotate(-16.82deg);
+}
+
+.strip-four img {
+  object-position: center 46%;
+}
+
+.strip-five {
+  top: 76.8%;
+  height: 38vw;
+  transform: rotate(-16.82deg);
+}
+
+.strip-five img {
+  object-position: center 58%;
+}
+
+.drops {
+  z-index: 6;
+  pointer-events: none;
+}
+
+.drop {
+  position: absolute;
+  display: block;
+  height: auto;
+  filter: drop-shadow(0 4px 3px rgb(0 61 72 / 25%));
+}
+
+.drop-8,
+.drop-9,
+.drop-10 {
+  display: none;
+}
+
+footer {
+  position: absolute;
+  z-index: 8;
+  right: clamp(18px, 4.5vw, 70px);
+  bottom: clamp(18px, 2.1vw, 34px);
+  font-family: "Yantramanav:Regular", sans-serif;
+  font-size: clamp(10px, 1.55vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: right;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .site-shell {
+    min-height: max(100dvh, calc(100vw * 7.1513));
+  }
+
+  .sky {
+    background-position: 48% center;
+    opacity: 0.72;
+  }
+
+  .site-header {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .brand {
+    position: absolute;
+    top: 2.52%;
+    left: 21.3%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .brand img {
+    display: block;
+    width: 26.32vw;
+    height: 26.32vw;
+  }
+
+  .brand span {
+    font-size: 10.59vw;
+    line-height: 1.43;
+  }
+
+  .site-header nav {
+    position: absolute;
+    top: 20.7%;
+    left: 50%;
+    width: 48.41vw;
+    transform: translateX(-50%);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 3.33vw;
+  }
+
+  .nav-item {
+    width: 48.41vw;
+    gap: 1.51vw;
+    font-size: 5.45vw;
+    line-height: normal;
+  }
+
+  .nav-image {
+    border-width: 1.21vw;
+  }
+
+  .intro {
+    top: 13.65%;
+    width: 87.9%;
+  }
+
+  .intro h1 {
+    font-size: 7.26vw;
+    line-height: normal;
+  }
+
+  .intro p {
+    margin-top: 1.15vw;
+    font-size: 3.93vw;
+    line-height: 2.115;
+    white-space: nowrap;
+  }
+
+  .strip {
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 20%), 0 2px 6px rgb(0 0 0 / 10%);
+  }
+
+  .strip-one {
+    top: 58.1%;
+    left: -8%;
+    width: 85%;
+    height: 49.5vw;
+    transform: rotate(10deg);
+  }
+
+  .strip-one img {
+    object-position: center 45%;
+  }
+
+  .strip-two {
+    top: 87.1%;
+    left: -12%;
+    width: 124%;
+    height: 76vw;
+    transform: rotate(-16deg);
+  }
+
+  .strip-two img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: 67% 54%;
+  }
+
+  .strip-two picture {
+    display: contents;
+  }
+
+  .strip-three {
+    top: 66.9%;
+    left: -12%;
+    width: 124%;
+    height: 63vw;
+    transform: rotate(-17deg);
+  }
+
+  .strip-three img {
+    object-position: center 50%;
+  }
+
+  .strip-four {
+    top: 77.55%;
+    left: -14%;
+    width: 116%;
+    height: 55vw;
+    transform: rotate(-18deg);
+  }
+
+  .strip-four img {
+    object-position: center 48%;
+  }
+
+  .strip-five {
+    display: none;
+  }
+
+  .drop {
+    filter: drop-shadow(0 2px 2px rgb(0 61 72 / 25%));
+  }
+
+  .drop-1 {
+    top: 15.75% !important;
+    left: 6.05% !important;
+    width: 30.26vw !important;
+  }
+
+  .drop-2 {
+    top: 24.35% !important;
+    left: 81.24% !important;
+    width: 21.78vw !important;
+  }
+
+  .drop-3 {
+    top: 23.45% !important;
+    left: 6.05% !important;
+    width: 4.39vw !important;
+  }
+
+  .drop-4 {
+    top: 38.85% !important;
+    left: 86.23% !important;
+    width: 10.14vw !important;
+  }
+
+  .drop-5 {
+    top: 35.55% !important;
+    left: 6.05% !important;
+    width: 9.23vw !important;
+  }
+
+  .drop-6 {
+    top: 49.25% !important;
+    left: 6.05% !important;
+    width: 22.84vw !important;
+  }
+
+  .drop-7 {
+    top: 50.2% !important;
+    left: 81.24% !important;
+    width: 15.73vw !important;
+  }
+
+  .drop-8 {
+    top: 64.6% !important;
+    left: 82.9% !important;
+    display: block;
+    width: 20.27vw !important;
+  }
+
+  .drop-9 {
+    top: 79.35% !important;
+    left: 86.5% !important;
+    display: block;
+    width: 10.89vw !important;
+  }
+
+  .drop-10 {
+    top: 90.1% !important;
+    left: 84.5% !important;
+    display: block;
+    width: 13.62vw !important;
+  }
+
+  footer {
+    right: 6.35%;
+    bottom: 0.75%;
+    width: 90.17%;
+    font-size: 3.03vw;
+    line-height: 1.5;
+  }
+}
+
+/* Interior pages */
+.inner-page {
+  min-width: 320px;
+  overflow: hidden;
+  color: #262626;
+  background-position: center;
+  background-size: cover;
+  font-family: "Yantramanav:Regular", sans-serif;
+}
+
+.artist-page {
+  min-height: 3488px;
+  background-image: url("/assets/pages/86da21232d6d38a4.png");
+}
+
+.collectibles-page {
+  min-height: 8525px;
+  background-image: url("/assets/pages/e49bf96426e41844.png");
+}
+
+.favorites-page {
+  min-height: 7569px;
+  background-image: url("/assets/pages/ced91b61ac175821.png");
+}
+
+.inner-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: min(calc(100% - 54px), 1371px);
+  margin-inline: auto;
+  padding-top: 64px;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.inner-brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: #000;
+  text-decoration: none;
+}
+
+.inner-brand img {
+  width: 174px;
+  height: 174px;
+  object-fit: contain;
+}
+
+.inner-brand span {
+  display: block;
+  width: 391px;
+  font-family: "ADLaM Display:Regular", sans-serif;
+  font-size: 73px;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.inner-nav-list {
+  display: flex;
+  justify-content: center;
+  gap: clamp(26px, 4.6vw, 74px);
+  margin: 0;
+  padding: 0 30px 0 0;
+  list-style: none;
+}
+
+.inner-nav-item {
+  display: flex;
+  width: 178px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #000;
+  font-family: "Yantramanav:Bold", sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+  text-decoration: none;
+}
+
+.inner-nav-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 8px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 20%), 0 2px 6px rgb(0 0 0 / 10%);
+}
+
+.inner-nav-item.is-active {
+  font-family: "Yantramanav:Black", sans-serif;
+  font-weight: 900;
+}
+
+.inner-nav-item.is-active .inner-nav-image {
+  border-width: 15px;
+  border-color: #47ff97;
+  background: #47ff97;
+}
+
+.inner-nav-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inner-nav-list li:first-child .inner-nav-image img {
+  object-position: center 12%;
+}
+
+.inner-page-title {
+  margin: 0;
+  font-family: "Yantramanav:Bold", sans-serif;
+  font-size: 96px;
+  font-weight: 700;
+  line-height: normal;
+  color: #000;
+}
+
+.mobile-title {
+  display: none;
+}
+
+.artist-main,
+.collectibles-main,
+.favorites-main {
+  position: relative;
+  z-index: 1;
+}
+
+.artist-main > .inner-page-title,
+.collectibles-main > .inner-page-title {
+  margin-top: clamp(72px, 8vw, 120px);
+  text-align: center;
+}
+
+.artist-article {
+  width: min(calc(100% - 64px), 953px);
+  margin-top: 200px;
+  margin-left: max(calc((100% - 1280px) / 2 + 187px), 32px);
+}
+
+.artist-article h2 {
+  margin: 0 0 4px;
+  font-family: "Yantramanav:Bold", sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.artist-photo {
+  display: block;
+  width: 526px;
+  max-width: 100%;
+  aspect-ratio: 526 / 489;
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 20%), 0 2px 6px rgb(0 0 0 / 10%);
+}
+
+.artist-article p,
+.series-entry p,
+.favorites-heading p,
+.favorite-entry li {
+  font-family: "Yantramanav:Regular", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 44px;
+  letter-spacing: -0.52px;
+}
+
+.artist-article > p {
+  margin: 24px 0 0;
+}
+
+.artist-concept {
+  margin-top: 144px;
+}
+
+.artist-concept h3 {
+  margin: 0;
+  font-family: "Yantramanav:Bold", sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.artist-concept p {
+  margin: 0;
+}
+
+.artist-article > p:last-of-type {
+  margin-top: 110px;
+}
+
+.interview-card {
+  display: block;
+  width: 700px;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 80px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #100b0c;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 35%);
+}
+
+.interview-card iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.series-list {
+  display: flex;
+  width: min(calc(100% - 64px), 1015px);
+  margin: clamp(72px, 8vw, 120px) auto 0;
+  flex-direction: column;
+  gap: 337px;
+}
+
+.series-entry h2 {
+  margin: 0;
+  font-family: "Yantramanav:Bold", sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.series-entry p {
+  max-width: 931px;
+  margin: 0 0 44px;
+}
+
+.series-images {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.series-images img {
+  display: block;
+  width: auto;
+  max-width: 829px;
+  max-height: 1058px;
+  border: 8px solid #fff;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 20%), 0 2px 6px rgb(0 0 0 / 10%);
+}
+
+.series-images.is-pair img {
+  max-width: calc(50% - 12px);
+}
+
+.series-entry:nth-child(3) .series-images img {
+  max-width: 409px;
+}
+
+.series-entry:nth-child(4) .series-images img {
+  max-width: 826px;
+}
+
+.favorites-heading {
+  margin-top: clamp(72px, 8vw, 120px);
+  text-align: center;
+}
+
+.favorites-heading p {
+  margin: 0;
+}
+
+.favorites-list {
+  display: flex;
+  width: min(calc(100% - 64px), 1030px);
+  margin: 270px auto 0;
+  flex-direction: column;
+  gap: 150px;
+}
+
+.favorite-entry {
+  min-height: 620px;
+}
+
+.favorite-entry:nth-child(1) {
+  --favorite-image-width: 549px;
+  --favorite-image-ratio: 549 / 509;
+}
+
+.favorite-entry:nth-child(2) {
+  --favorite-image-width: 514px;
+  --favorite-image-ratio: 514 / 567;
+}
+
+.favorite-entry:nth-child(3) {
+  --favorite-image-width: 547px;
+  --favorite-image-ratio: 547 / 542;
+}
+
+.favorite-entry:nth-child(4) {
+  --favorite-image-width: 514px;
+  --favorite-image-ratio: 514 / 577;
+}
+
+.favorite-entry:nth-child(5) {
+  --favorite-image-width: 518px;
+  --favorite-image-ratio: 518 / 522;
+}
+
+.favorite-entry:nth-child(6) {
+  --favorite-image-width: 538px;
+  --favorite-image-ratio: 538 / 523;
+}
+
+.favorite-entry:nth-child(7) {
+  --favorite-image-width: 543px;
+  --favorite-image-ratio: 543 / 503;
+}
+
+.favorite-entry:nth-child(8) {
+  --favorite-image-width: 592px;
+  --favorite-image-ratio: 592 / 591;
+}
+
+.favorite-copy h2 {
+  margin: 0;
+  font-family: "Yantramanav:Bold", sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.favorite-copy ul {
+  margin: 0 0 28px;
+  padding-left: 42px;
+}
+
+.favorite-entry img {
+  display: block;
+  width: min(100%, var(--favorite-image-width));
+  aspect-ratio: var(--favorite-image-ratio);
+  margin-inline: auto;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 20%), 0 2px 6px rgb(0 0 0 / 10%);
+}
+
+.not-found {
+  display: grid;
+  min-height: 100dvh;
+  place-content: center;
+  justify-items: center;
+  background: url("/assets/pages/86da21232d6d38a4.png") center / cover;
+  font-family: "Yantramanav:Bold", sans-serif;
+  text-align: center;
+}
+
+.not-found img {
+  width: 140px;
+}
+
+.not-found h1 {
+  margin: 16px 0 8px;
+  font-size: 48px;
+}
+
+.not-found a {
+  color: #262626;
+  font-size: 22px;
+}
+
+@media (max-width: 1050px) and (min-width: 701px) {
+  .inner-header {
+    gap: 24px;
+  }
+
+  .inner-brand img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .inner-brand span {
+    width: 250px;
+    font-size: 46px;
+  }
+
+  .inner-nav-list {
+    gap: 24px;
+    padding-right: 0;
+  }
+
+  .inner-nav-item {
+    width: 120px;
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .artist-page,
+  .collectibles-page,
+  .favorites-page {
+    min-height: 100dvh;
+    background-position: center;
+    background-size: cover;
+  }
+
+  .inner-header {
+    display: flex;
+    width: 100%;
+    padding-top: 6.2vw;
+    flex-direction: column;
+    align-items: center;
+    gap: 8.5vw;
+  }
+
+  .inner-brand {
+    width: 55.02vw;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .inner-brand img {
+    width: 23.93vw;
+    height: 23.93vw;
+  }
+
+  .inner-brand span {
+    width: auto;
+    font-size: 10.04vw;
+    line-height: normal;
+  }
+
+  .inner-header nav {
+    width: 44.02vw;
+  }
+
+  .inner-nav-list {
+    flex-direction: column;
+    gap: 3.03vw;
+    padding: 0;
+  }
+
+  .inner-nav-item {
+    width: 44.02vw;
+    gap: 1.38vw;
+    font-size: 4.95vw;
+  }
+
+  .inner-nav-item.is-active {
+    font-size: 3.71vw;
+  }
+
+  .inner-nav-image {
+    border-width: 1.1vw;
+  }
+
+  .inner-nav-item.is-active .inner-nav-image {
+    border-width: 2.06vw;
+  }
+
+  .inner-page-title {
+    font-size: 8.94vw;
+  }
+
+  .artist-main > .inner-page-title,
+  .collectibles-main > .inner-page-title {
+    margin-top: 12vw;
+    text-align: left;
+  }
+
+  .artist-main > .inner-page-title {
+    margin-left: 6.46vw;
+  }
+
+  .artist-article {
+    width: calc(100% - 11.56vw);
+    margin: 8vw auto 0;
+  }
+
+  .artist-article h2,
+  .series-entry h2,
+  .favorite-copy h2 {
+    font-size: 4.95vw;
+  }
+
+  .artist-photo {
+    width: 100%;
+    aspect-ratio: 624 / 718;
+    object-position: center;
+  }
+
+  .artist-article p,
+  .series-entry p,
+  .favorites-heading p,
+  .favorite-entry li {
+    font-size: 3.58vw;
+    line-height: 6.05vw;
+    letter-spacing: -0.072vw;
+  }
+
+  .artist-concept {
+    margin-top: 8vw;
+  }
+
+  .artist-concept h3 {
+    font-size: 3.85vw;
+  }
+
+  .artist-article > p:last-of-type {
+    margin-top: 8vw;
+  }
+
+  .interview-card {
+    width: 100%;
+    margin-top: 5vw;
+    border-radius: 1vw;
+  }
+
+  .artist-page {
+    padding-bottom: 35vw;
+  }
+
+  .collectibles-main > .inner-page-title {
+    width: 64vw;
+    margin-top: 12vw;
+    margin-left: 0;
+    line-height: 1;
+  }
+
+  .series-list {
+    width: 100%;
+    margin-top: 9vw;
+    gap: 12vw;
+  }
+
+  .series-entry p,
+  .series-entry h2 {
+    padding-inline: 1.5vw;
+  }
+
+  .series-entry p {
+    margin-bottom: 3vw;
+  }
+
+  .series-images {
+    justify-content: center;
+    gap: 2.34vw;
+  }
+
+  .series-images img {
+    width: auto;
+    max-width: 93.14vw;
+    max-height: none;
+    border-width: 1.17vw;
+  }
+
+  .series-images.is-pair img {
+    max-width: calc(50% - 1.2vw);
+  }
+
+  .series-entry:nth-child(3) .series-images img,
+  .series-entry:nth-child(4) .series-images img {
+    max-width: 68vw;
+  }
+
+  .series-entry:last-child .series-images {
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .series-entry:last-child .series-images img {
+    max-width: 93.14vw;
+  }
+
+  .collectibles-page {
+    padding-bottom: 8vw;
+  }
+
+  .favorites-heading {
+    width: calc(100% - 9vw);
+    margin: 12vw auto 0;
+    text-align: left;
+  }
+
+  .favorites-heading .inner-page-title {
+    font-size: 8.94vw;
+  }
+
+  .favorites-list {
+    width: calc(100% - 9vw);
+    margin-top: 8vw;
+    gap: 8vw;
+  }
+
+  .favorite-entry {
+    min-height: 0;
+  }
+
+  .favorite-copy ul {
+    margin-bottom: 2vw;
+    padding-left: 6vw;
+  }
+
+  .favorite-entry img {
+    width: 78.57vw;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .favorites-page {
+    padding-bottom: 20vw;
+  }
+
+  .desktop-title {
+    display: none;
+  }
+
+  .mobile-title {
+    display: inline;
+  }
+}
