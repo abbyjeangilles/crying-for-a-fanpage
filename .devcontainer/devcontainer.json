@@ -1,0 +1,14 @@
+{
+  "name": "Crying for a Fanpage",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [8443],
+  "portsAttributes": {
+    "8443": {
+      "label": "Vite site",
+      "onAutoForward": "openPreview",
+      "visibility": "public"
+    }
+  },
+  "postCreateCommand": "corepack enable && pnpm install --frozen-lockfile",
+  "postStartCommand": "PORT=8443 pnpm dev"
+}
