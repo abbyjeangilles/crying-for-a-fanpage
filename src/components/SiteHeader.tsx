@@ -1,23 +1,24 @@
 import { Link } from "react-router";
+import { publicAsset } from "../publicAsset";
 
 const navItems = [
   {
     to: "/artist",
-    image: "/assets/nav-about.png",
+    image: publicAsset("assets/nav-about.png"),
     label: "About Artist",
     alt: "Artist beside a giant Crybaby figure",
     page: "artist",
   },
   {
     to: "/collectibles",
-    image: "/assets/nav-series.png",
+    image: publicAsset("assets/nav-series.png"),
     label: "Series Collectibles",
     alt: "Crybaby collectible in a furry bear costume",
     page: "collectibles",
   },
   {
     to: "/favorites",
-    image: "/assets/nav-favorites.png",
+    image: publicAsset("assets/nav-favorites.png"),
     label: "Featured Favorites",
     alt: "Blue Crybaby plush collectible",
     page: "favorites",
@@ -32,7 +33,7 @@ export default function SiteHeader({ active }: SiteHeaderProps) {
   return (
     <header className="inner-header">
       <Link className="inner-brand" to="/" aria-label="Crying for a Fanpage home">
-        <img src="/assets/link-logo.png" alt="" />
+        <img src={publicAsset("assets/link-logo.png")} alt="" />
         <span>
           Crying For
           <br />a Fanpage

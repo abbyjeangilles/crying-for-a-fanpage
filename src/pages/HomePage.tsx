@@ -1,16 +1,17 @@
 import { Link } from "react-router";
+import { publicAsset } from "../publicAsset";
 
 const assets = {
-  logo: "/assets/link-logo.png",
-  about: "/assets/nav-about.png",
-  series: "/assets/nav-series.png",
-  favorites: "/assets/nav-favorites.png",
-  drop: "/assets/4faf4bedfde434bc.png",
-  closeup: "/assets/38c77620b0f1ee30.png",
-  cats: "/assets/0b64096f55ad50ed.png",
-  red: "/assets/92d7df0314bb83aa.png",
-  orange: "/assets/96eafb8fdd2924dd.png",
-  parade: "/assets/364a293c9f5ce42d.png",
+  logo: publicAsset("assets/link-logo.png"),
+  about: publicAsset("assets/nav-about.png"),
+  series: publicAsset("assets/nav-series.png"),
+  favorites: publicAsset("assets/nav-favorites.png"),
+  drop: publicAsset("assets/4faf4bedfde434bc.png"),
+  closeup: publicAsset("assets/38c77620b0f1ee30.png"),
+  cats: publicAsset("assets/0b64096f55ad50ed.png"),
+  red: publicAsset("assets/92d7df0314bb83aa.png"),
+  orange: publicAsset("assets/96eafb8fdd2924dd.png"),
+  parade: publicAsset("assets/364a293c9f5ce42d.png"),
 };
 
 const navItems = [
@@ -50,7 +51,11 @@ const drops = [
 export default function HomePage() {
   return (
     <div className="site-shell">
-      <div className="sky" aria-hidden="true" />
+      <div
+        className="sky"
+        aria-hidden="true"
+        style={{ backgroundImage: `url("${publicAsset("assets/a1ad48507b37f83d.png")}")` }}
+      />
 
       <header className="site-header">
         <Link className="brand" to="/" aria-label="Crying for a Fanpage home">

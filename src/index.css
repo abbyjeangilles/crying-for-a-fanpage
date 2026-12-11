@@ -73,7 +73,10 @@
   position: absolute;
   z-index: -2;
   inset: 0;
-  background: url("/assets/a1ad48507b37f83d.png") center / cover no-repeat;
+  background-color: #d8f5f2;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   opacity: 0.72;
 }
 
@@ -555,17 +558,14 @@ footer p {
 
 .artist-page {
   min-height: 3488px;
-  background-image: url("/assets/pages/86da21232d6d38a4.png");
 }
 
 .collectibles-page {
   min-height: 8525px;
-  background-image: url("/assets/pages/e49bf96426e41844.png");
 }
 
 .favorites-page {
   min-height: 7569px;
-  background-image: url("/assets/pages/ced91b61ac175821.png");
 }
 
 .inner-header {
@@ -904,7 +904,8 @@ footer p {
   min-height: 100dvh;
   place-content: center;
   justify-items: center;
-  background: url("/assets/pages/86da21232d6d38a4.png") center / cover;
+  background-position: center;
+  background-size: cover;
   font-family: "Yantramanav:Bold", sans-serif;
   text-align: center;
 }

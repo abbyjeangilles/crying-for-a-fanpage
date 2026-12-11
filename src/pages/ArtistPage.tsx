@@ -1,8 +1,12 @@
 import SiteHeader from "../components/SiteHeader";
+import { publicAsset } from "../publicAsset";
 
 export default function ArtistPage() {
   return (
-    <div className="inner-page artist-page">
+    <div
+      className="inner-page artist-page"
+      style={{ backgroundImage: `url("${publicAsset("assets/pages/86da21232d6d38a4.png")}")` }}
+    >
       <SiteHeader active="artist" />
 
       <main className="artist-main">
@@ -15,7 +19,7 @@ export default function ArtistPage() {
           <h2>Molly Yllom</h2>
           <img
             className="artist-photo"
-            src="/assets/pages/225c12e52d01357d.png"
+            src={publicAsset("assets/pages/225c12e52d01357d.png")}
             alt="Artist Molly Yllom seated in her studio in front of a large Crybaby painting"
           />
           <p>
@@ -31,16 +35,16 @@ export default function ArtistPage() {
           <section className="artist-concept" aria-labelledby="concept-title">
             <h3 id="concept-title">Concept</h3>
             <p>
-              The origin of these fuggly babies starts in 2017 when Molly’s dog Somchun passed
-              away. She had a deep connection with her dog making it more devastating. When
-              CRYBABY was first made, she had no intentions of her figures looking like babies. For
-              Molly, it’s a personification of emotion.
+              The origin of these fuggly babies starts in 2017 when Molly’s dog Somchun passed away.
+              She had a deep connection with her dog making it more devastating. When CRYBABY was
+              first made, she had no intentions of her figures looking like babies. For Molly, it’s
+              a personification of emotion.
             </p>
             <p>
               The message she wants to represent is reassurance, empathy and, self-expression. She
-              grew up with what sounded like an emotionally unavailable mother. This caused Molly
-              to suppress her crying growing-up because of her mother telling her to stop crying.
-              When Somchun passed, she took inspiration from her dog and made dog-like hair on the
+              grew up with what sounded like an emotionally unavailable mother. This caused Molly to
+              suppress her crying growing-up because of her mother telling her to stop crying. When
+              Somchun passed, she took inspiration from her dog and made dog-like hair on the
               CRYBABY even though it’s just a bob haircut. The slogan for CRYBABY is “Everybody
               cries sometimes”.
             </p>
